@@ -1,0 +1,20 @@
+# A staged rollout of one flag. Each step is applied after confirmation.
+# Segment overrides must already exist in Flagsmith; this tool changes them,
+# it doesn't create them.
+feature_id: 12              # numeric id of the flag (from its URL in the dashboard)
+environment_id: 3           # numeric id of the environment
+environment_key: "ser.xxxxxxxxxxxxxxxx"   # the environment's client-side key
+
+steps:
+  - name: internal staff first
+    segments:
+      - segment_id: 5       # "staff" segment
+        enabled: true
+
+  - name: beta users
+    segments:
+      - segment_id: 6       # "beta" segment
+        enabled: true
+
+  - name: everyone
+    environment_default: true
